@@ -1,10 +1,9 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import {
   useMasteryStore,
   selectCurrentUser,
-  selectTop2ForBattle,
 } from "@/lib/mastery-store";
 import {
   curriculum,
@@ -56,7 +55,13 @@ export default function App() {
   }, []);
 
   const currentUser = useMasteryStore(selectCurrentUser);
-  const top2 = useMasteryStore(selectTop2ForBattle);
+  const users = useMasteryStore(s => s.users);
+  const top2 = useMemo(() => {
+    return Object.values(users)
+      .map(u => ({ user: u, stats: getStats(u.progress) }))
+      .sort((a, b) => b.stats.pct - a.stats.pct || b.stats.earnedLevels - a.stats.earnedLevels)
+      .slice(0, 2);
+  }, [users]);
 
   const toggleComplete = useMasteryStore(s => s.toggleComplete);
   const setLevel = useMasteryStore(s => s.setLevel);
