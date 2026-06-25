@@ -1,0 +1,558 @@
+     1→import { useState, useEffect } from "react";
+     2→
+     3→const curriculum = [
+     4→  {
+     5→    week: 1, color: "#185FA5", lightColor: "#E6F1FB", tag: "Foundation",
+     6→    topic: "Variables & Data Types",
+     7→    sessions: [
+     8→      {
+     9→        id: "s1", num: 1, title: "Python Fundamentals & Variables", duration: "2h", icon: "🧱",
+    10→        resources: ["Real Python – Variables & Types", "Python Official Docs – Built-in Types", "CS50P Week 0 Lecture"],
+    11→        review: ["Name the 4 core Python data types", "Explain dynamic typing in 1 sentence", "List vs tuple: when to use which?", "Write a script storing 3 different types"],
+    12→        levels: [
+    13→          { l: 1, title: "Variable syntax", goal: "Declare and assign variables correctly" },
+    14→          { l: 2, title: "Built-in types", goal: "Work with int, str, list, dict, tuple" },
+    15→          { l: 3, title: "Type conversion", goal: "Convert between types efficiently" },
+    16→          { l: 4, title: "Memory awareness", goal: "Choose optimal types for performance" },
+    17→          { l: 5, title: "Custom structures", goal: "Build named tuples and dataclasses" }
+    18→        ]
+    19→      },
+    20→      {
+    21→        id: "s2", num: 2, title: "Strings, Lists & Dictionaries", duration: "2h", icon: "📦",
+    22→        resources: ["Real Python – Lists & Tuples", "Real Python – Dictionaries", "String Formatting Guide"],
+    23→        review: ["What are the key list methods?", "How do you iterate a dictionary?", "Create a list and run 3 modifications", "Build a nested dict and access values"],
+    24→        levels: [
+    25→          { l: 1, title: "Create collections", goal: "Initialize lists and dicts" },
+    26→          { l: 2, title: "CRUD operations", goal: "Add, remove, modify, access" },
+    27→          { l: 3, title: "Iteration patterns", goal: "Use loops and comprehensions" },
+    28→          { l: 4, title: "Advanced slicing", goal: "Slice, sort, filter, map" },
+    29→          { l: 5, title: "Performance choices", goal: "Pick optimal structure per use case" }
+    30→        ]
+    31→      }
+    32→    ]
+    33→  },
+    34→  {
+    35→    week: 2, color: "#0F6E56", lightColor: "#E1F5EE", tag: "Logic",
+    36→    topic: "Control Flow & Loops",
+    37→    sessions: [
+    38→      {
+    39→        id: "s3", num: 3, title: "Conditionals & Boolean Logic", duration: "2h", icon: "🔀",
+    40→        resources: ["Real Python – Conditionals", "Boolean Logic Deep Dive", "HackerRank If-Else Problems"],
+    41→        review: ["Explain Python truthiness", "== vs is: what's the difference?", "Write 3 nested if-else examples", "Build a conditional logic puzzle"],
+    42→        levels: [
+    43→          { l: 1, title: "Basic if-else", goal: "Write simple conditionals" },
+    44→          { l: 2, title: "Boolean operators", goal: "Use and, or, not effectively" },
+    45→          { l: 3, title: "Nested conditions", goal: "Handle complex branching" },
+    46→          { l: 4, title: "Ternary expressions", goal: "Write compact one-liners" },
+    47→          { l: 5, title: "Boolean algebra", goal: "Optimize complex logic trees" }
+    48→        ]
+    49→      },
+    50→      {
+    51→        id: "s4", num: 4, title: "Loops: For, While & Comprehensions", duration: "2h", icon: "🔁",
+    52→        resources: ["Real Python – Loops", "List Comprehension Master Guide", "Itertools Documentation"],
+    53→        review: ["for vs while: when to use each?", "Write a list comprehension", "Create a nested loop", "Use break and continue correctly"],
+    54→        levels: [
+    55→          { l: 1, title: "For loop basics", goal: "Iterate through collections" },
+    56→          { l: 2, title: "While loops", goal: "Condition-based iteration" },
+    57→          { l: 3, title: "Comprehensions", goal: "Use list/dict comprehensions" },
+    58→          { l: 4, title: "Generator functions", goal: "Create lazy iterators with yield" },
+    59→          { l: 5, title: "itertools mastery", goal: "Use itertools for complex patterns" }
+    60→        ]
+    61→      }
+    62→    ]
+    63→  },
+    64→  {
+    65→    week: 3, color: "#534AB7", lightColor: "#EEEDFE", tag: "Structure",
+    66→    topic: "Functions & OOP",
+    67→    sessions: [
+    68→      {
+    69→        id: "s5", num: 5, title: "Functions, Args & Decorators", duration: "2h", icon: "⚙️",
+    70→        resources: ["Real Python – Functions", "*args and **kwargs Explained", "Decorators Tutorial"],
+    71→        review: ["Define a function with 3 argument types", "args vs kwargs: core difference?", "Use a default parameter", "Write a decorator"],
+    72→        levels: [
+    73→          { l: 1, title: "Define & call", goal: "Create simple functions" },
+    74→          { l: 2, title: "Parameters & return", goal: "Work with args and return values" },
+    75→          { l: 3, title: "Advanced arguments", goal: "Master *args, **kwargs, defaults" },
+    76→          { l: 4, title: "Decorators", goal: "Create and apply decorators" },
+    77→          { l: 5, title: "Functional patterns", goal: "Use higher-order functions" }
+    78→        ]
+    79→      },
+    80→      {
+    81→        id: "s6", num: 6, title: "Classes & Object-Oriented Python", duration: "2h", icon: "🏗️",
+    82→        resources: ["Real Python – OOP", "Class Design Patterns", "Inheritance & Polymorphism Guide"],
+    83→        review: ["Create a class with 3 methods", "Explain self and __init__", "Write a subclass", "Use an instance in a program"],
+    84→        levels: [
+    85→          { l: 1, title: "Class syntax", goal: "Define basic classes" },
+    86→          { l: 2, title: "Initialization", goal: "Use __init__ and attributes" },
+    87→          { l: 3, title: "Inheritance", goal: "Create parent-child classes" },
+    88→          { l: 4, title: "Polymorphism", goal: "Override methods and use super()" },
+    89→          { l: 5, title: "SOLID principles", goal: "Apply design patterns" }
+    90→        ]
+    91→      }
+    92→    ]
+    93→  },
+    94→  {
+    95→    week: 4, color: "#BA7517", lightColor: "#FAEEDA", tag: "AI Prep",
+    96→    topic: "Libraries & AI Foundations",
+    97→    sessions: [
+    98→      {
+    99→        id: "s7", num: 7, title: "NumPy for AI & Data Science", duration: "2h", icon: "🔢",
+   100→        resources: ["NumPy Official Docs", "NumPy vs Python Lists", "Broadcasting Explained"],
+   101→        review: ["Create and slice arrays", "Explain array indexing", "Run 3 math operations on an array", "Compare NumPy vs list performance"],
+   102→        levels: [
+   103→          { l: 1, title: "Create arrays", goal: "Initialize NumPy arrays" },
+   104→          { l: 2, title: "Indexing & slicing", goal: "Slice, index, reshape" },
+   105→          { l: 3, title: "Math operations", goal: "Use linear algebra functions" },
+   106→          { l: 4, title: "Broadcasting", goal: "Understand NumPy broadcasting rules" },
+   107→          { l: 5, title: "Vectorization", goal: "Optimize with vectorized ops" }
+   108→        ]
+   109→      },
+   110→      {
+   111→        id: "s8", num: 8, title: "File Handling & Error Management", duration: "2h", icon: "🛡️",
+   112→        resources: ["File I/O Complete Guide", "Exception Handling Best Practices", "Python Logging Tutorial"],
+   113→        review: ["Read and write a file", "Use the with statement", "Handle 3 types of exceptions", "Build a basic logging system"],
+   114→        levels: [
+   115→          { l: 1, title: "Read & write files", goal: "Basic file operations" },
+   116→          { l: 2, title: "Error handling", goal: "Use try-except correctly" },
+   117→          { l: 3, title: "Context managers", goal: "Master the with statement" },
+   118→          { l: 4, title: "Custom exceptions", goal: "Create exception classes" },
+   119→          { l: 5, title: "Logging & debugging", goal: "Build a production logging system" }
+   120→        ]
+   121→      }
+   122→    ]
+   123→  }
+   124→];
+   125→
+   126→const allSessions = curriculum.flatMap(w =>
+   127→  w.sessions.map(s => ({ ...s, week: w.week, weekColor: w.color, weekLight: w.lightColor, weekTag: w.tag, weekTopic: w.topic }))
+   128→);
+   129→
+   130→const generateDefaultProgress = () => {
+   131→  const p = {};
+   132→  allSessions.forEach(s => { p[s.id] = { completed: false, level: 0 }; });
+   133→  return p;
+   134→};
+   135→
+   136→const defaultUsersState = () => ({
+   137→  user1: { name: "Player 1", color: "#185FA5", progress: generateDefaultProgress(), reviewChecks: {} },
+   138→  user2: { name: "Player 2", color: "#BA7517", progress: generateDefaultProgress(), reviewChecks: {} }
+   139→});
+   140→
+   141→const S = {
+   142→  card: { background: "var(--color-background-primary)", borderRadius: 14, border: "0.5px solid var(--color-border-tertiary)", padding: "1rem 1.25rem" },
+   143→  label: { fontSize: 12, color: "var(--color-text-secondary)", marginBottom: 2 },
+   144→  sectionTitle: { fontSize: 12, fontWeight: 500, color: "var(--color-text-secondary)", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 8 },
+   145→};
+   146→
+   147→export default function App() {
+   148→  const [tab, setTab] = useState("dashboard");
+   149→  const [users, setUsers] = useState(defaultUsersState);
+   150→  const [currentUserId, setCurrentUserId] = useState("user1");
+   151→  const [modal, setModal] = useState(null);
+   152→
+   153→  useEffect(() => {
+   154→    try { 
+   155→      const s = localStorage.getItem("pyMastery_v4_battle"); 
+   156→      if (s) {
+   157→        const parsed = JSON.parse(s);
+   158→        // Merge with defaults in case structure updates
+   159→        setUsers(prev => ({
+   160→          user1: { ...prev.user1, ...parsed.user1, progress: { ...generateDefaultProgress(), ...(parsed.user1?.progress || {}) } },
+   161→          user2: { ...prev.user2, ...parsed.user2, progress: { ...generateDefaultProgress(), ...(parsed.user2?.progress || {}) } }
+   162→        }));
+   163→      }
+   164→    } catch {}
+   165→  }, []);
+   166→  
+   167→  useEffect(() => { localStorage.setItem("pyMastery_v4_battle", JSON.stringify(users)); }, [users]);
+   168→
+   169→  const currentUser = users[currentUserId];
+   170→  const currentProgress = currentUser.progress;
+   171→
+   172→  const updateCurrentUser = (updater) => {
+   173→    setUsers(prev => ({
+   174→      ...prev,
+   175→      [currentUserId]: typeof updater === 'function' ? updater(prev[currentUserId]) : { ...prev[currentUserId], ...updater }
+   176→    }));
+   177→  };
+   178→
+   179→  const toggleComplete = id => updateCurrentUser(u => ({
+   180→    ...u,
+   181→    progress: { ...u.progress, [id]: { ...u.progress[id], completed: !u.progress[id].completed } }
+   182→  }));
+   183→
+   184→  const setLevel = (id, l) => updateCurrentUser(u => ({
+   185→    ...u,
+   186→    progress: { ...u.progress, [id]: { ...u.progress[id], level: u.progress[id].level === l ? l - 1 : l } }
+   187→  }));
+   188→
+   189→  const setReviewCheck = (key, val) => updateCurrentUser(u => ({
+   190→    ...u,
+   191→    reviewChecks: { ...u.reviewChecks, [key]: val }
+   192→  }));
+   193→
+   194→  // Stats calculator
+   195→  const getStats = (prog) => {
+   196→    const done = allSessions.filter(s => prog[s.id]?.completed).length;
+   197→    const pct = Math.round((done / allSessions.length) * 100);
+   198→    const earnedLevels = allSessions.reduce((a, s) => a + (prog[s.id]?.level || 0), 0);
+   199→    return { done, pct, earnedLevels };
+   200→  };
+   201→
+   202→  const stats = getStats(currentProgress);
+   203→  const nextSession = allSessions.find(s => !currentProgress[s.id]?.completed);
+   204→
+   205→  return (
+   206→    <div style={{ fontFamily: "var(--font-sans)", color: "var(--color-text-primary)", background: "var(--color-background-tertiary)", minHeight: "100vh", paddingBottom: "2rem" }}>
+   207→
+   208→      {/* Nav */}
+   209→      <div style={{ background: "var(--color-background-primary)", borderBottom: "0.5px solid var(--color-border-tertiary)", position: "sticky", top: 0, zIndex: 10 }}>
+   210→        <div style={{ maxWidth: 780, margin: "0 auto", padding: "0 1.25rem", display: "flex", alignItems: "center", justifyContent: "space-between", height: 52 }}>
+   211→          <div style={{ display: "flex", alignItems: "center", gap: 9 }}>
+   212→            <div style={{ width: 30, height: 30, borderRadius: 8, background: "linear-gradient(135deg, #185FA5 50%, #BA7517 50%)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 15 }}>🐍</div>
+   213→            <div>
+   214→              <div style={{ fontWeight: 500, fontSize: 14, lineHeight: 1.2 }}>Python Mastery</div>
+   215→              <div style={{ fontSize: 11, color: "var(--color-text-secondary)" }}>1v1 Battle Mode</div>
+   216→            </div>
+   217→          </div>
+   218→          
+   219→          <div style={{ display: "flex", gap: 6, alignItems: "center" }}>
+   220→            {/* User Switcher */}
+   221→            {["user1", "user2"].map(uid => (
+   222→              <button key={uid} onClick={() => setTab(tab === "battle" ? tab : tab)} 
+   223→                style={{
+   224→                  padding: "4px 10px", borderRadius: 6, fontSize: 12, fontWeight: 600, border: "none", cursor: "pointer",
+   225→                  background: currentUserId === uid ? users[uid].color : "var(--color-background-secondary)",
+   226→                  color: currentUserId === uid ? "#fff" : "var(--color-text-secondary)",
+   227→                  opacity: currentUserId === uid ? 1 : 0.7,
+   228→                  transition: "all 0.2s"
+   229→                }}
+   230→                onClick={() => setCurrentUserId(uid)}
+   231→              >
+   232→                {users[uid].name}
+   233→              </button>
+   234→            ))}
+   235→
+   236→            <div style={{ width: 1, height: 20, background: "var(--color-border-tertiary)", margin: "0 4px" }} />
+   237→
+   238→            {/* Tabs */}
+   239→            {["dashboard", "curriculum", "battle"].map(t => (
+   240→              <button key={t} onClick={() => setTab(t)} style={{
+   241→                padding: "5px 13px", borderRadius: 7, fontSize: 13, fontWeight: 500, border: "none", cursor: "pointer",
+   242→                background: tab === t ? "var(--color-text-primary)" : "transparent",
+   243→                color: tab === t ? "var(--color-background-primary)" : "var(--color-text-secondary)"
+   244→              }}>
+   245→                {t === "battle" ? "⚔️ Battle" : t[0].toUpperCase() + t.slice(1)}
+   246→              </button>
+   247→            ))}
+   248→          </div>
+   249→        </div>
+   250→      </div>
+   251→
+   252→      <div style={{ maxWidth: 780, margin: "0 auto", padding: "1rem 1.25rem", display: "flex", flexDirection: "column", gap: "0.875rem" }}>
+   253→
+   254→        {/* ── DASHBOARD ── */}
+   255→        {tab === "dashboard" && <>
+   256→          <div style={S.card}>
+   257→            <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 12 }}>
+   258→              <div style={{ width: 10, height: 10, borderRadius: 99, background: currentUser.color }}></div>
+   259→              <div style={{ fontSize: 16, fontWeight: 600 }}>{currentUser.name}'s Dashboard</div>
+   260→            </div>
+   261→
+   262→            <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", marginBottom: 10 }}>
+   263→              <div>
+   264→                <div style={S.label}>Overall mastery</div>
+   265→                <div style={{ fontSize: 40, fontWeight: 500, lineHeight: 1, color: currentUser.color }}>
+   266→                  {stats.pct}<span style={{ fontSize: 20, color: "var(--color-text-secondary)" }}>%</span>
+   267→                </div>
+   268→              </div>
+   269→              <div style={{ textAlign: "right" }}>
+   270→                <div style={S.label}>Sessions done</div>
+   271→                <div style={{ fontSize: 28, fontWeight: 500, lineHeight: 1 }}>
+   272→                  {stats.done}<span style={{ fontSize: 16, color: "var(--color-text-secondary)" }}>/{allSessions.length}</span>
+   273→                </div>
+   274→              </div>
+   275→            </div>
+   276→
+   277→            <div style={{ height: 6, borderRadius: 99, background: "var(--color-background-secondary)", overflow: "hidden", marginBottom: 12 }}>
+   278→              <div style={{ height: "100%", width: `${stats.pct}%`, background: currentUser.color, borderRadius: 99, transition: "width 0.4s ease" }} />
+   279→            </div>
+   280→
+   281→            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 8 }}>
+   282→              {[
+   283→                { label: "Levels earned", val: `${stats.earnedLevels}/40`, sub: `${Math.round((stats.earnedLevels / 40) * 100)}% mastered` },
+   284→                { label: "Study hours", val: `${stats.done * 2}h`, sub: "of 16 hours total" },
+   285→                { label: "Lead over opponent", val: `${stats.pct - getStats(users[currentUserId === "user1" ? "user2" : "user1"].progress).pct}%`, sub: "vs opponent" }
+   286→              ].map((m, i) => (
+   287→                <div key={i} style={{ background: "var(--color-background-secondary)", borderRadius: 9, padding: "8px 10px" }}>
+   288→                  <div style={{ fontSize: 11, color: "var(--color-text-secondary)", marginBottom: 3 }}>{m.label}</div>
+   289→                  <div style={{ fontSize: 16, fontWeight: 500 }}>{m.val}</div>
+   290→                  <div style={{ fontSize: 11, color: "var(--color-text-secondary)" }}>{m.sub}</div>
+   291→                </div>
+   292→              ))}
+   293→            </div>
+   294→          </div>
+   295→
+   296→          {/* Week progress */}
+   297→          <div style={S.card}>
+   298→            <div style={{ ...S.sectionTitle, marginBottom: 10 }}>Week-by-week progress</div>
+   299→            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+   300→              {curriculum.map(w => {
+   301→                const wDone = w.sessions.filter(s => currentProgress[s.id]?.completed).length;
+   302→                const wPct = Math.round((wDone / w.sessions.length) * 100);
+   303→                return (
+   304→                  <div key={w.week} style={{ borderRadius: 10, border: "0.5px solid var(--color-border-tertiary)", padding: "10px 12px" }}>
+   305→                    <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
+   306→                      <div style={{ width: 26, height: 26, borderRadius: 7, background: w.lightColor, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontWeight: 500, color: w.color, flexShrink: 0 }}>W{w.week}</div>
+   307→                      <div style={{ minWidth: 0 }}>
+   308→                        <div style={{ fontSize: 13, fontWeight: 500, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{w.topic}</div>
+   309→                        <div style={{ fontSize: 11, color: "var(--color-text-secondary)" }}>{w.tag}</div>
+   310→                      </div>
+   311→                    </div>
+   312→                    <div style={{ height: 4, borderRadius: 99, background: "var(--color-background-secondary)", overflow: "hidden", marginBottom: 5 }}>
+   313→                      <div style={{ height: "100%", width: `${wPct}%`, background: w.color, borderRadius: 99, transition: "width 0.4s" }} />
+   314→                    </div>
+   315→                    <div style={{ fontSize: 11, color: "var(--color-text-secondary)" }}>{wDone}/{w.sessions.length} sessions · {wPct}%</div>
+   316→                  </div>
+   317→                );
+   318→              })}
+   319→            </div>
+   320→          </div>
+   321→
+   322→          {/* Next up */}
+   323→          {nextSession ? (
+   324→            <div style={S.card}>
+   325→              <div style={{ ...S.sectionTitle, marginBottom: 8 }}>Up next</div>
+   326→              <div onClick={() => setModal(nextSession)} style={{
+   327→                display: "flex", alignItems: "center", gap: 12, padding: "10px 12px", borderRadius: 10,
+   328→                border: `1.5px solid ${nextSession.weekColor}33`,
+   329→                background: nextSession.weekLight + "44", cursor: "pointer"
+   330→              }}>
+   331→                <span style={{ fontSize: 24 }}>{nextSession.icon}</span>
+   332→                <div style={{ flex: 1 }}>
+   333→                  <div style={{ fontSize: 11, color: nextSession.weekColor, fontWeight: 500, marginBottom: 1 }}>Week {nextSession.week} · {nextSession.weekTag}</div>
+   334→                  <div style={{ fontSize: 14, fontWeight: 500 }}>{nextSession.title}</div>
+   335→                  <div style={{ fontSize: 11, color: "var(--color-text-secondary)", marginTop: 1 }}>{nextSession.duration} · 15-min review · 5 levels</div>
+   336→                </div>
+   337→                <span style={{ color: nextSession.weekColor, fontSize: 18 }}>→</span>
+   338→              </div>
+   339→            </div>
+   340→          ) : (
+   341→            <div style={{ ...S.card, background: "#EAF3DE", border: "0.5px solid #97C459", textAlign: "center", padding: "1.25rem" }}>
+   342→              <div style={{ fontSize: 28, marginBottom: 6 }}>🎉</div>
+   343→              <div style={{ fontSize: 16, fontWeight: 500, color: "#3B6D11" }}>Python Mastery Complete!</div>
+   344→              <div style={{ fontSize: 13, color: "#639922", marginTop: 3 }}>Check the Battle tab to see if you won!</div>
+   345→            </div>
+   346→          )}
+   347→        </>}
+   348→
+   349→        {/* ── CURRICULUM ── */}
+   350→        {tab === "curriculum" && curriculum.map(week => (
+   351→          <div key={week.week} style={S.card}>
+   352→            <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 10, paddingBottom: 10, borderBottom: "0.5px solid var(--color-border-tertiary)" }}>
+   353→              <div style={{ background: week.lightColor, color: week.color, padding: "2px 9px", borderRadius: 99, fontSize: 11, fontWeight: 500 }}>{week.tag}</div>
+   354→              <div style={{ fontSize: 14, fontWeight: 500 }}>Week {week.week}: {week.topic}</div>
+   355→            </div>
+   356→            <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+   357→              {week.sessions.map(s => {
+   358→                const p = currentProgress[s.id] || { completed: false, level: 0 };
+   359→                return (
+   360→                  <div key={s.id} onClick={() => setModal({ ...s, weekColor: week.color, weekLight: week.lightColor, weekTag: week.tag, weekTopic: week.topic, week: week.week })}
+   361→                    style={{ borderRadius: 10, border: `0.5px solid ${p.completed ? week.color + "66" : "var(--color-border-tertiary)"}`, background: p.completed ? week.lightColor + "44" : "var(--color-background-secondary)", padding: "10px 12px", cursor: "pointer" }}>
+   362→                    <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+   363→                      <button onClick={e => { e.stopPropagation(); toggleComplete(s.id); }} style={{ border: "none", background: "none", padding: 0, cursor: "pointer", flexShrink: 0 }}>
+   364→                        <div style={{ width: 20, height: 20, borderRadius: 99, border: `2px solid ${p.completed ? week.color : "var(--color-border-secondary)"}`, background: p.completed ? week.color : "transparent", display: "flex", alignItems: "center", justifyContent: "center" }}>
+   365→                          {p.completed && <span style={{ color: "#fff", fontSize: 10 }}>✓</span>}
+   366→                        </div>
+   367→                      </button>
+   368→                      <span style={{ fontSize: 18 }}>{s.icon}</span>
+   369→                      <div style={{ flex: 1 }}>
+   370→                        <div style={{ fontSize: 13, fontWeight: 500 }}>{s.title}</div>
+   371→                        <div style={{ fontSize: 11, color: "var(--color-text-secondary)" }}>{s.duration} · Level {p.level}/5</div>
+   372→                      </div>
+   373→                      <div style={{ display: "flex", gap: 4 }}>
+   374→                        {[1,2,3,4,5].map(l => (
+   375→                          <button key={l} onClick={e => { e.stopPropagation(); setLevel(s.id, l); }} style={{
+   376→                            width: 22, height: 22, borderRadius: 5, border: "none", cursor: "pointer", fontSize: 10, fontWeight: 500,
+   377→                            background: p.level >= l ? week.color : "var(--color-background-primary)",
+   378→                            color: p.level >= l ? "#fff" : "var(--color-text-secondary)",
+   379→                            outline: `0.5px solid ${p.level >= l ? "transparent" : "var(--color-border-tertiary)"}`
+   380→                          }}>{l}</button>
+   381→                        ))}
+   382→                      </div>
+   383→                    </div>
+   384→                  </div>
+   385→                );
+   386→              })}
+   387→            </div>
+   388→          </div>
+   389→        ))}
+   390→
+   391→        {/* ── BATTLE TAB ── */}
+   392→        {tab === "battle" && <>
+   393→          <div style={{ ...S.card, background: "linear-gradient(135deg, #185FA511 0%, #BA751711 100%)", border: "1px solid var(--color-border-secondary)" }}>
+   394→            <div style={{ textAlign: "center", marginBottom: 16 }}>
+   395→              <div style={{ fontSize: 20, fontWeight: 600, marginBottom: 4 }}>Head to Head</div>
+   396→              <div style={{ fontSize: 13, color: "var(--color-text-secondary)" }}>First to 100% mastery wins the Python crown</div>
+   397→            </div>
+   398→
+   399→            <div style={{ display: "grid", gridTemplateColumns: "1fr auto 1fr", gap: 16, alignItems: "center" }}>
+   400→              {/* Player 1 */}
+   401→              <div style={{ textAlign: "center" }}>
+   402→                <div style={{ width: 48, height: 48, borderRadius: 99, background: users.user1.color, color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 20, margin: "0 auto 8px", fontWeight: 700 }}>1</div>
+   403→                <div style={{ fontWeight: 600, fontSize: 15 }}>{users.user1.name}</div>
+   404→                <div style={{ fontSize: 32, fontWeight: 700, color: users.user1.color, margin: "4px 0" }}>{getStats(users.user1.progress).pct}%</div>
+   405→                <div style={{ fontSize: 12, color: "var(--color-text-secondary)", marginBottom: 8 }}>{getStats(users.user1.progress).done} sessions · {getStats(users.user1.progress).earnedLevels} levels</div>
+   406→                <div style={{ height: 6, borderRadius: 99, background: "var(--color-background-secondary)", overflow: "hidden" }}>
+   407→                  <div style={{ height: "100%", width: `${getStats(users.user1.progress).pct}%`, background: users.user1.color, borderRadius: 99 }} />
+   408→                </div>
+   409→              </div>
+   410→
+   411→              {/* VS */}
+   412→              <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 4 }}>
+   413→                <div style={{ fontSize: 24, fontWeight: 800, color: "var(--color-text-tertiary)" }}>VS</div>
+   414→                {getStats(users.user1.progress).pct > getStats(users.user2.progress).pct && <span style={{ background: users.user1.color, color: "#fff", fontSize: 10, padding: "2px 8px", borderRadius: 99, fontWeight: 600 }}>LEADING</span>}
+   415→                {getStats(users.user1.progress).pct === getStats(users.user2.progress).pct && <span style={{ background: "var(--color-background-secondary)", color: "var(--color-text-secondary)", fontSize: 10, padding: "2px 8px", borderRadius: 99, fontWeight: 600 }}>TIED</span>}
+   416→                {getStats(users.user1.progress).pct < getStats(users.user2.progress).pct && <span style={{ background: "var(--color-background-secondary)", color: "var(--color-text-tertiary)", fontSize: 10, padding: "2px 8px", borderRadius: 99, fontWeight: 600 }}>BEHIND</span>}
+   417→              </div>
+   418→
+   419→              {/* Player 2 */}
+   420→              <div style={{ textAlign: "center" }}>
+   421→                <div style={{ width: 48, height: 48, borderRadius: 99, background: users.user2.color, color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 20, margin: "0 auto 8px", fontWeight: 700 }}>2</div>
+   422→                <div style={{ fontWeight: 600, fontSize: 15 }}>{users.user2.name}</div>
+   423→                <div style={{ fontSize: 32, fontWeight: 700, color: users.user2.color, margin: "4px 0" }}>{getStats(users.user2.progress).pct}%</div>
+   424→                <div style={{ fontSize: 12, color: "var(--color-text-secondary)", marginBottom: 8 }}>{getStats(users.user2.progress).done} sessions · {getStats(users.user2.progress).earnedLevels} levels</div>
+   425→                <div style={{ height: 6, borderRadius: 99, background: "var(--color-background-secondary)", overflow: "hidden" }}>
+   426→                  <div style={{ height: "100%", width: `${getStats(users.user2.progress).pct}%`, background: users.user2.color, borderRadius: 99 }} />
+   427→                </div>
+   428→              </div>
+   429→            </div>
+   430→          </div>
+   431→
+   432→          {/* Weekly Breakdown Race */}
+   433→          <div style={S.card}>
+   434→            <div style={{ ...S.sectionTitle, marginBottom: 12 }}>Weekly Race Breakdown</div>
+   435→            <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+   436→              {curriculum.map(w => {
+   437→                const p1Done = w.sessions.filter(s => users.user1.progress[s.id]?.completed).length;
+   438→                const p2Done = w.sessions.filter(s => users.user2.progress[s.id]?.completed).length;
+   439→                const p1Lvl = w.sessions.reduce((a, s) => a + (users.user1.progress[s.id]?.level || 0), 0);
+   440→                const p2Lvl = w.sessions.reduce((a, s) => a + (users.user2.progress[s.id]?.level || 0), 0);
+   441→                
+   442→                return (
+   443→                  <div key={w.week} style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+   444→                    <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, fontWeight: 500 }}>
+   445→                      <span style={{ color: w.color }}>Week {w.week}: {w.topic}</span>
+   446→                      <span style={{ color: "var(--color-text-secondary)", fontSize: 12 }}>{w.tag}</span>
+   447→                    </div>
+   448→                    
+   449→                    {/* Race bars */}
+   450→                    <div style={{ display: "flex", flexDirection: "column", gap: 4, paddingLeft: 8 }}>
+   451→                      {/* Player 1 row */}
+   452→                      <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+   453→                        <div style={{ width: 50, fontSize: 11, color: users.user1.color, fontWeight: 600, textAlign: "right" }}>{users.user1.name}</div>
+   454→                        <div style={{ flex: 1, height: 8, borderRadius: 99, background: "var(--color-background-secondary)", overflow: "hidden", position: "relative" }}>
+   455→                          <div style={{ position: "absolute", left: 0, top: 0, height: "100%", width: `${(p1Done/2)*100}%`, background: users.user1.color, borderRadius: 99 }} />
+   456→                        </div>
+   457→                        <div style={{ width: 60, fontSize: 11, color: "var(--color-text-secondary)" }}>{p1Done}/2 done · Lvl {p1Lvl}</div>
+   458→                      </div>
+   459→                      
+   460→                      {/* Player 2 row */}
+   461→                      <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+   462→                        <div style={{ width: 50, fontSize: 11, color: users.user2.color, fontWeight: 600, textAlign: "right" }}>{users.user2.name}</div>
+   463→                        <div style={{ flex: 1, height: 8, borderRadius: 99, background: "var(--color-background-secondary)", overflow: "hidden", position: "relative" }}>
+   464→                          <div style={{ position: "absolute", left: 0, top: 0, height: "100%", width: `${(p2Done/2)*100}%`, background: users.user2.color, borderRadius: 99 }} />
+   465→                        </div>
+   466→                        <div style={{ width: 60, fontSize: 11, color: "var(--color-text-secondary)" }}>{p2Done}/2 done · Lvl {p2Lvl}</div>
+   467→                      </div>
+   468→                    </div>
+   469→                  </div>
+   470→                );
+   471→              })}
+   472→            </div>
+   473→          </div>
+   474→        </>}
+   475→      </div>
+   476→
+   477→      {/* ── MODAL ── */}
+   478→      {modal && (
+   479→        <div onClick={() => setModal(null)} style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.35)", zIndex: 100, display: "flex", alignItems: "center", justifyContent: "center", padding: "1rem" }}>
+   480→          <div onClick={e => e.stopPropagation()} style={{ background: "var(--color-background-primary)", borderRadius: 16, border: "0.5px solid var(--color-border-tertiary)", width: "100%", maxWidth: 520, maxHeight: "82vh", display: "flex", flexDirection: "column", overflow: "hidden" }}>
+   481→
+   482→            <div style={{ padding: "1rem 1.25rem", borderBottom: "0.5px solid var(--color-border-tertiary)", display: "flex", gap: 10, alignItems: "flex-start" }}>
+   483→              <span style={{ fontSize: 26 }}>{modal.icon}</span>
+   484→              <div style={{ flex: 1 }}>
+   485→                <div style={{ fontSize: 11, color: modal.weekColor, fontWeight: 500, marginBottom: 2 }}>Week {modal.week} · {modal.weekTag}</div>
+   486→                <div style={{ fontSize: 15, fontWeight: 500, lineHeight: 1.3 }}>{modal.title}</div>
+   487→                <div style={{ fontSize: 11, color: "var(--color-text-secondary)", marginTop: 1 }}>{modal.duration} session · 15-min review · 5 levels</div>
+   488→              </div>
+   489→              <button onClick={() => setModal(null)} style={{ border: "none", background: "none", fontSize: 16, cursor: "pointer", color: "var(--color-text-secondary)", padding: 4 }}>✕</button>
+   490→            </div>
+   491→
+   492→            <div style={{ overflowY: "auto", flex: 1, padding: "1rem 1.25rem", display: "flex", flexDirection: "column", gap: "1rem" }}>
+   493→
+   494→              <div>
+   495→                <div style={S.sectionTitle}>Learning resources</div>
+   496→                {modal.resources.map((r, i) => (
+   497→                  <div key={i} style={{ display: "flex", alignItems: "center", gap: 8, padding: "6px 0", borderBottom: "0.5px solid var(--color-border-tertiary)", fontSize: 13 }}>
+   498→                    <span style={{ color: modal.weekColor, fontWeight: 500 }}>→</span> {r}
+   499→                  </div>
+   500→                ))}
+   501→              </div>
+   502→
+   503→              <div>
+   504→                <div style={S.sectionTitle}>15-minute review checklist</div>
+   505→                {modal.review.map((item, i) => {
+   506→                  const key = `${modal.id}-r${i}`;
+   507→                  const isChecked = !!currentUser.reviewChecks[key];
+   508→                  return (
+   509→                    <label key={i} style={{ display: "flex", alignItems: "flex-start", gap: 9, padding: "6px 0", cursor: "pointer", fontSize: 13, borderBottom: "0.5px solid var(--color-border-tertiary)" }}>
+   510→                      <input type="checkbox" checked={isChecked} onChange={() => setReviewCheck(key, !isChecked)} style={{ marginTop: 2, accentColor: modal.weekColor }} />
+   511→                      <span style={{ color: isChecked ? "var(--color-text-secondary)" : "var(--color-text-primary)", textDecoration: isChecked ? "line-through" : "none" }}>{item}</span>
+   512→                    </label>
+   513→                  );
+   514→                })}
+   515→              </div>
+   516→
+   517→              <div>
+   518→                <div style={S.sectionTitle}>5 difficulty levels — click to mark reached</div>
+   519→                {modal.levels.map(lv => {
+   520→                  const reached = (currentProgress[modal.id]?.level || 0) >= lv.l;
+   521→                  return (
+   522→                    <div key={lv.l} onClick={() => setLevel(modal.id, lv.l)} style={{
+   523→                      display: "flex", alignItems: "center", gap: 10, padding: "8px 10px", marginBottom: 5, borderRadius: 9,
+   524→                      border: `0.5px solid ${reached ? modal.weekColor + "88" : "var(--color-border-tertiary)"}`,
+   525→                      background: reached ? modal.weekLight + "55" : "var(--color-background-secondary)", cursor: "pointer"
+   526→                    }}>
+   527→                      <div style={{ width: 24, height: 24, borderRadius: 7, background: reached ? modal.weekColor : "var(--color-background-primary)", border: `0.5px solid ${reached ? "transparent" : "var(--color-border-tertiary)"}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontWeight: 500, color: reached ? "#fff" : "var(--color-text-secondary)", flexShrink: 0 }}>
+   528→                        {lv.l}
+   529→                      </div>
+   530→                      <div>
+   531→                        <div style={{ fontSize: 13, fontWeight: 500 }}>{lv.title}</div>
+   532→                        <div style={{ fontSize: 11, color: "var(--color-text-secondary)" }}>{lv.goal}</div>
+   533→                      </div>
+   534→                      {reached && <span style={{ marginLeft: "auto", color: modal.weekColor, fontSize: 13 }}>✓</span>}
+   535→                    </div>
+   536→                  );
+   537→                })}
+   538→              </div>
+   539→            </div>
+   540→
+   541→            <div style={{ padding: "0.875rem 1.25rem", borderTop: "0.5px solid var(--color-border-tertiary)", display: "flex", gap: 8 }}>
+   542→              <button onClick={() => { toggleComplete(modal.id); setModal(null); }} style={{
+   543→                flex: 1, padding: "9px", borderRadius: 9, border: "none", cursor: "pointer", fontSize: 13, fontWeight: 500,
+   544→                background: currentProgress[modal.id]?.completed ? "#EAF3DE" : modal.weekColor,
+   545→                color: currentProgress[modal.id]?.completed ? "#3B6D11" : "#fff"
+   546→              }}>
+   547→                {currentProgress[modal.id]?.completed ? "✓ Marked complete" : "Mark as complete"}
+   548→              </button>
+   549→              <button onClick={() => setModal(null)} style={{ padding: "9px 18px", borderRadius: 9, border: "0.5px solid var(--color-border-tertiary)", background: "transparent", cursor: "pointer", fontSize: 13, color: "var(--color-text-secondary)" }}>
+   550→                Close
+   551→              </button>
+   552→            </div>
+   553→          </div>
+   554→        </div>
+   555→      )}
+   556→    </div>
+   557→  );
+   558→}
